@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Net10.Avalonia.Grpc.IssueBoard.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="Net10.Avalonia.Grpc.IssueBoard.Views.IssueListView"
+             x:DataType="vm:IssueListViewModel">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <TextBlock Grid.Row="0" Text="課題一覧"
+               FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+    <Panel Grid.Row="1">
+      <TextBlock Text="{Binding ErrorMessage}" Foreground="Red"
+                 IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                 TextWrapping="Wrap" Margin="0,0,0,8" VerticalAlignment="Top"/>
+
+      <ScrollViewer IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNullOrEmpty}}">
+        <DataGrid ItemsSource="{Binding Issues}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  SelectionMode="Single"
+                  CanUserResizeColumns="True"
+                  CanUserReorderColumns="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="記入者氏名" Binding="{Binding AuthorName}" Width="120"/>
+            <DataGridTextColumn Header="登録日時" Binding="{Binding CreatedAt}" Width="130"/>
+            <DataGridTextColumn Header="カテゴリ" Binding="{Binding Category}" Width="100"/>
+            <DataGridTemplateColumn Header="課題タイトル" Width="*">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:IssueItemViewModel">
+                  <Button Content="{Binding Title}"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Left"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          Padding="4,0"
+                          Command="{Binding $parent[DataGrid].((vm:IssueListViewModel)DataContext).SelectIssueCommand}"
+                          CommandParameter="{Binding}"/>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="状況" Binding="{Binding StatusText}" Width="110"/>
+            <DataGridTextColumn Header="解決担当者名" Binding="{Binding ResolverName}" Width="120"/>
+            <DataGridTextColumn Header="最終結果日時" Binding="{Binding ResolvedAt}" Width="130"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </ScrollViewer>
+    </Panel>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"
+                Spacing="12" Margin="0,12,0,0">
+      <Button Content="課題登録" Command="{Binding CreateIssueCommand}" Width="100" Height="36"/>
+      <Button Content="終了" Command="{Binding ExitCommand}" Width="100" Height="36"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Net10.Avalonia.Grpc.IssueBoard.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="Net10.Avalonia.Grpc.IssueBoard.Views.IssueEditView"
+             x:DataType="vm:IssueEditViewModel">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <TextBlock Grid.Row="0" Text="課題内容編集"
+               FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="8" MaxWidth="700">
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"
+                   IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="記入者氏名：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}" Margin="0,4"/>
+
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="登録日時：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CreatedAt}" Margin="0,4"/>
+
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="カテゴリ：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Category}" Margin="0,4"/>
+
+          <TextBlock Grid.Row="3" Grid.Column="0" Text="課題タイトル：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Title}" Margin="0,4"/>
+
+          <TextBlock Grid.Row="4" Grid.Column="0" Text="課題の文面：" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,8"/>
+          <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Description}"
+                   AcceptsReturn="True" TextWrapping="Wrap" Height="100"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="0,4"/>
+
+          <TextBlock Grid.Row="5" Grid.Column="0" Text="現在の状況：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding StatusOptions}"
+                    SelectedIndex="{Binding SelectedStatusIndex}" Margin="0,4" HorizontalAlignment="Stretch"/>
+
+          <TextBlock Grid.Row="6" Grid.Column="0" Text="解決の文面：" FontWeight="SemiBold" VerticalAlignment="Top" Margin="0,8"/>
+          <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Resolution}"
+                   AcceptsReturn="True" TextWrapping="Wrap" Height="100"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="0,4"/>
+
+          <TextBlock Grid.Row="7" Grid.Column="0" Text="解決担当者名：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding ResolverName}" Margin="0,4"/>
+
+          <TextBlock Grid.Row="8" Grid.Column="0" Text="最終結果日時：" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,4"/>
+          <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding ResolvedAt}" Margin="0,4"/>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"
+                Spacing="12" Margin="0,12,0,0">
+      <Button Content="更新" Command="{Binding ExecuteUpdateCommand}" Width="100" Height="36"/>
+      <Button Content="戻る" Command="{Binding BackCommand}" Width="100" Height="36"/>
+    </StackPanel>
+  </Grid>
+</UserControl>
